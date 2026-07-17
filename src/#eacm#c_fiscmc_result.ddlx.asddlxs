@@ -1,0 +1,82 @@
+@Metadata.layer: #CORE
+annotate entity /EACM/C_FISCMC_RESULT with
+{
+  @UI.facet: [
+    { id: 'General', purpose: #STANDARD, type: #COLLECTION, label: 'Dati rapporto', position: 10 },
+    { id: 'GeneralData', parentId: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Anagrafica', position: 10 },
+    { id: 'Taxable', purpose: #STANDARD, type: #COLLECTION, label: 'Imponibili', position: 20 },
+    { id: 'TaxableData', parentId: 'Taxable', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Taxable', label: 'Imponibili', position: 10 },
+    { id: 'Commissions', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Provvigioni ultimi 5 anni', targetElement: '_Commissions', position: 30 },
+    { id: 'Result', purpose: #STANDARD, type: #COLLECTION, label: 'Risultato indennita', position: 40 },
+    { id: 'ResultData', parentId: 'Result', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Result', label: 'Risultato', position: 10 }
+  ]
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {name: '/EACM/R_T001', element: 'Bukrs' }}]
+  
+  CompanyCode;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  CalculationDate;
+
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {name: '/EACM/I_ZPRAA', element: 'Zcdaz' }}]
+  AgentCode;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+@Consumption.filter: { selectionType: #SINGLE, multipleSelections: false }
+@Consumption.valueHelpDefinition: [{ entity: { name: '/EACM/C_FISCMC_GROUPBY_VH', element: 'GroupBySupplier' } }]
+@UI.textArrangement: #TEXT_ONLY
+  GroupBySupplier;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 50 }]
+  Supplier;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 60 }]
+  SupplierName;
+
+  @UI.identification: [{ position: 70 }]
+  StartDate;
+
+  @UI.identification: [{ position: 80 }]
+  EndDate;
+
+  @UI.fieldGroup: [{ qualifier: 'Taxable', position: 10 }]
+  InitialTaxableAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'Taxable', position: 20 }]
+  FinalTaxableAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'Taxable', position: 30 }]
+  IncreaseRate;
+
+  @UI.fieldGroup: [{ qualifier: 'Taxable', position: 40 }]
+  AppliedRate;
+
+  @UI.fieldGroup: [{ qualifier: 'Result', position: 10 }]
+  AverageAmountLast5Years;
+
+  @UI.fieldGroup: [{ qualifier: 'Result', position: 20 }]
+  FirrAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'Result', position: 30 }]
+  FiscAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'Result', position: 40 }]
+  GrossIndemnityAmount;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'Result', position: 50, importance: #HIGH }]
+  DueIndemnityAmount;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Indennita meritocratica'
+define service /EACM/UI_FISCMC_SD {
+  expose /EACM/C_FISCMC_RESULT     as IndennitaResult;
+  expose /EACM/C_FISCMC_YEAR       as IndennitaCommission;
+  expose /EACM/C_FISCMC_GROUPBY_VH as GroupBySupplierValueHelp;
+}
